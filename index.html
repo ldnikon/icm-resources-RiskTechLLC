@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Information Compliance Management (ICM) Resources &mdash; Risk Tech LLC</title>
+<style>
+  :root{
+    --ink:#0e0e0e; --muted:#5b5b5b; --rule:#ddd6de; --rule-strong:#4E3950; --bg:#ffffff;
+    --band:#f7f4f6; --accent:#4E3950; --gov:#4E3950; --resp:#8a6d00; --perf:#6b4a2f;
+    --gold:#FDFF38;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 Georgia,"Times New Roman",serif;}
+  header,main,footer{max-width:1180px;margin:0 auto;padding:0 24px}
+  header{padding-top:40px;padding-bottom:8px;border-bottom:4px solid var(--rule-strong);
+    position:relative}
+  header::before{content:'';position:absolute;top:0;left:0;width:6px;height:100%;
+    background:var(--gold)}
+  h1{font-size:1.9rem;margin:0 0 4px;letter-spacing:-.01em}
+  .org{font-family:Arial,Helvetica,sans-serif;font-size:.78rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent);margin:0 0 10px}
+  .sub{color:var(--muted);margin:0 0 26px;max-width:62em}
+  nav{background:var(--band);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    margin-top:18px}
+  nav ul{max-width:1180px;margin:0 auto;padding:10px 24px;list-style:none;display:flex;
+    flex-wrap:wrap;gap:22px;font-family:Arial,Helvetica,sans-serif;font-size:.84rem}
+  nav a{color:var(--accent);text-decoration:none}
+  nav a:hover{text-decoration:underline}
+  h2{font-size:1.3rem;margin:44px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+  h3{font-size:1.05rem;margin:30px 0 4px}
+  h4{font-family:Arial,Helvetica,sans-serif;font-size:.82rem;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+  p{margin:0 0 14px}
+  .lede{max-width:64em}
+  .frame{background:var(--band);border-left:4px solid var(--accent);padding:18px 22px;margin:22px 0}
+  .frame p:last-child{margin-bottom:0}
+  table.matrix{border-collapse:collapse;width:100%;margin:18px 0 8px;
+    font-family:Arial,Helvetica,sans-serif;font-size:.84rem}
+  table.matrix th,table.matrix td{border:1px solid var(--rule);padding:8px 10px;
+    text-align:left;vertical-align:top}
+  table.matrix th{background:var(--band);font-weight:bold}
+  table.matrix thead th a{color:var(--ink);text-decoration:none}
+  table.matrix thead th a:hover{color:var(--accent);text-decoration:underline}
+  .nav-matrix td{padding:0}
+  .nav-matrix td a{display:block;padding:10px 12px;color:var(--ink);text-decoration:none;
+    height:100%;transition:background .12s ease}
+  .nav-matrix td a:hover{background:var(--band);color:var(--accent)}
+  .nav-matrix td a:hover .cid{color:#fff;background:var(--accent)}
+  .cid{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-weight:bold;
+    font-size:.72rem;letter-spacing:.04em;color:var(--accent);background:var(--band);
+    border:1px solid var(--rule);border-radius:3px;padding:1px 6px;margin-right:6px}
+  .back-link{margin:-4px 0 16px}
+  .back-link a{font-family:Arial,Helvetica,sans-serif;font-size:.76rem;color:var(--muted);
+    text-decoration:none}
+  .back-link a:hover{color:var(--accent);text-decoration:underline}
+  .back-link-bottom{margin:18px 0 0;text-align:right}
+  .back-link-bottom a{color:var(--accent);font-weight:bold}
+  .back-link-bottom a:hover{text-decoration:underline}
+  .cell{border:1px solid var(--rule);border-top:4px solid var(--gold);
+    padding:20px 22px;margin:22px 0;background:#fff}
+  .cell-head{display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;margin-bottom:4px}
+  .cell-id{font-family:Arial,Helvetica,sans-serif;font-size:.72rem;letter-spacing:.1em;
+    color:var(--accent);font-weight:bold}
+  .cell h3{margin:0}
+  .owner{font-family:Arial,Helvetica,sans-serif;font-size:.78rem;color:var(--muted);
+    margin:2px 0 16px}
+  .res{padding:14px 0;border-top:1px dotted var(--rule)}
+  .res:first-of-type{border-top:1px solid var(--rule)}
+  .tag{display:inline-block;font-family:Arial,Helvetica,sans-serif;font-size:.66rem;
+    letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;
+    color:#fff;margin-right:8px;vertical-align:2px}
+  .t-gov{background:var(--gov)} .t-resp{background:var(--resp)} .t-perf{background:var(--perf)}
+  .res-title{font-weight:bold}
+  .res a{color:var(--accent);word-break:break-word}
+  .src{font-family:Arial,Helvetica,sans-serif;font-size:.74rem;color:var(--muted);
+    margin:4px 0 8px}
+  .status{font-family:Arial,Helvetica,sans-serif;font-size:.74rem;color:#8a3b12;
+    margin:8px 0 0;font-style:normal}
+  .res p{margin:6px 0 0}
+  footer{margin-top:56px;padding-top:20px;padding-bottom:60px;border-top:4px solid var(--rule-strong);
+    color:var(--muted);font-size:.9rem}
+  .disclaimer{background:var(--band);padding:14px 18px;margin-bottom:18px;font-size:.88rem}
+  @media(max-width:700px){
+    nav ul{gap:14px} .cell{padding:16px} h1{font-size:1.5rem}
+    table.matrix{font-size:.76rem}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <p class="org">Risk Tech LLC &mdash; Information Compliance Management Project</p>
+  <h1>Information Compliance Management (ICM) Resources</h1>
+  <p class="sub">A curated reference set of primary-source compliance guidance for information
+  systems, organized by who owns the control and what kind of record it produces.</p>
+</header>
+
+<main>
+
+<section id="how">
+<h2>Legend</h2>
+<p><span class="tag t-gov">Governance</span> Sets the standard, policy, or terms of reference &mdash;
+the document that defines what &ldquo;compliant&rdquo; means.<br>
+<span class="tag t-resp">Response</span> Specifies the control, procedure, or plan &mdash; the
+artifact that implements the standard.<br>
+<span class="tag t-perf">Performance</span> Produces the evidence, assessment, or report &mdash;
+the record that demonstrates the control worked.</p>
+</section>
+
+<section id="matrix">
+<h2>ICM Resource Matrix</h2>
+<p class="lede" style="font-size:.9rem;color:#5b5b5b">Click any cell to jump to its three resources
+below. Column and row headers link to the full section.</p>
+<table class="matrix nav-matrix">
+<thead>
+<tr>
+  <th style="width:19%">Guidance tier / owner</th>
+  <th style="width:27%"><a href="#data">Data Security</a></th>
+  <th style="width:27%"><a href="#network">Network &amp; Communications Security</a></th>
+  <th style="width:27%"><a href="#audit">Auditing</a></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th>Technical<br><span style="font-weight:normal;color:#5b5b5b">Staff &amp; employees &middot; first line</span></th>
+  <td><a href="#a1"><span class="cid">A1</span> Cryptographic module standards, media sanitization, validation certificates</a></td>
+  <td><a href="#b1"><span class="cid">B1</span> TLS configuration, zero trust architecture, vulnerability scanning</a></td>
+  <td><a href="#c1"><span class="cid">C1</span> Log management, technical testing, continuous monitoring</a></td>
+</tr>
+<tr>
+  <th>Operational<br><span style="font-weight:normal;color:#5b5b5b">Middle management &middot; first line, second-line monitoring</span></th>
+  <td><a href="#a2"><span class="cid">A2</span> HIPAA Security Rule implementation, breach notification, risk assessment tooling</a></td>
+  <td><a href="#b2"><span class="cid">B2</span> Performance baselines, incident response, incident reporting duties</a></td>
+  <td><a href="#c2"><span class="cid">C2</span> Risk assessment standards, ICFR testing, engagement quality review</a></td>
+</tr>
+<tr>
+  <th>Managerial<br><span style="font-weight:normal;color:#5b5b5b">Board &amp; top management &middot; second line</span></th>
+  <td><a href="#a3"><span class="cid">A3</span> Data governance, privacy by design, privacy management certification</a></td>
+  <td><a href="#b3"><span class="cid">B3</span> Cybersecurity framework, control catalog, control assessment</a></td>
+  <td><a href="#c3"><span class="cid">C3</span> Assurance criteria, firm quality control, external inspection</a></td>
+</tr>
+</tbody>
+</table>
+<p style="font-family:Arial,Helvetica,sans-serif;font-size:.82rem;color:#5b5b5b">
+Nine cells &times; three documentation families = 27 resources.
+&nbsp;&middot;&nbsp; <a href="#refs">References</a></p>
+</section>
+
+<section id="data">
+<h2>Column A &mdash; Data Security</h2>
+
+<div class="cell" id="a1">
+  <div class="cell-head"><span class="cell-id">A1</span><h3>Technical guidance</h3></div>
+  <p class="owner">Owner: staff and employees implementing controls &middot; First line of defense</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">FIPS 140-3, Security Requirements for Cryptographic Modules</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/projects/fips-140-3-transition-effort">https://csrc.nist.gov/projects/fips-140-3-transition-effort</a></p>
+    <p>FIPS 140-3 defines what a cryptographic module must satisfy to be considered validated, and
+    it is the standard against which every encryption component in the Risk Tech LLC environment
+    should be specified at procurement. It is aligned to ISO/IEC 19790, which means a single
+    validation posture serves both US federal and international expectations. Engineers should
+    treat this as the governing document for any control that says &ldquo;encrypt&rdquo; without
+    saying how.</p>
+    <p class="status">Status: FIPS 140-3 superseded FIPS 140-2, which stopped accepting new
+    submissions in 2021. Every remaining FIPS 140-2 certificate moves to historical status on
+    21 September 2026 &mdash; a firm NIST date, not a rolling per-certificate expiry.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">SP 800-88 Rev. 2, Guidelines for Media Sanitization</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/88/r2/final">https://csrc.nist.gov/pubs/sp/800/88/r2/final</a></p>
+    <p>Retention policy tells staff how long to keep data; this document tells them how to
+    destroy it defensibly when that period ends. It distinguishes clear, purge, and destroy, and
+    ties the choice to media type and to the confidentiality of what the media held. For an ICM
+    program, this is the control artifact that converts a retention schedule from a statement of
+    intent into a verifiable disposal procedure.</p>
+    <p class="status">Status: Revision 2 published 26 September 2025 and supersedes Revision 1.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">Cryptographic Module Validation Program &mdash; validated module search</span></p>
+    <p class="src">NIST &amp; Canadian Centre for Cyber Security &middot;
+    <a href="https://csrc.nist.gov/projects/cryptographic-module-validation-program">https://csrc.nist.gov/projects/cryptographic-module-validation-program</a></p>
+    <p>The CMVP database is the evidence layer beneath FIPS 140-3: a searchable register of
+    certificates showing which module version was validated, under which standard, and whether the
+    certificate is active or historical. This is the difference between asserting compliance and
+    demonstrating it. Note the trap the register exposes &mdash; certificates are tied to specific
+    module versions, so a system patched past its validated version is no longer covered even
+    though the vendor holds a certificate.</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+
+<div class="cell" id="a2">
+  <div class="cell-head"><span class="cell-id">A2</span><h3>Operational guidance</h3></div>
+  <p class="owner">Owner: middle management owning the process &middot; First line, monitored by second</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">SP 800-66 Rev. 2, Implementing the HIPAA Security Rule: A Cybersecurity Resource Guide</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/66/r2/final">https://csrc.nist.gov/pubs/sp/800/66/r2/final</a></p>
+    <p>This is the bridge document between a legal obligation and an operating control set. It
+    walks each HIPAA Security Rule standard and implementation specification and maps it to
+    concrete practices and to the SP 800-53 control catalog, which lets one control inventory
+    serve both the regulation and the framework. For an operations manager, it answers the question
+    the regulation itself refuses to answer: what does &ldquo;reasonable and appropriate&rdquo;
+    actually look like.</p>
+    <p class="status">Status: Revision 2 published 14 February 2024.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">Breach Notification Rule guidance</span></p>
+    <p class="src">U.S. Department of Health and Human Services, Office for Civil Rights &middot;
+    <a href="https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html">https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html</a></p>
+    <p>Breach notification is the clearest example of Hopkin's event-report family: an incident
+    triggers a defined document, sent to defined recipients, inside a defined window. OCR's
+    guidance sets out the risk assessment that determines whether an impermissible use or
+    disclosure is reportable, the individual and Secretary notification timelines, and the media
+    threshold. Risk Tech LLC's incident response plan should name this document as the authority
+    for its notification decision tree rather than paraphrasing it internally.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">Security Risk Assessment (SRA) Tool</span></p>
+    <p class="src">HHS Office for Civil Rights &amp; Office of the National Coordinator &middot;
+    <a href="https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool">https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool</a></p>
+    <p>The SRA Tool produces exactly what Hopkin's risk performance family calls for: a completed
+    self-assessment return that can be filed, compared year over year, and handed to an assessor.
+    Because it is issued by the enforcing regulator rather than by a vendor, a completed assessment
+    carries weight in demonstrating that the required analysis was actually performed. Its value is
+    as a repeatable record, not a one-time exercise.</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+
+<div class="cell" id="a3">
+  <div class="cell-head"><span class="cell-id">A3</span><h3>Managerial guidance</h3></div>
+  <p class="owner">Owner: board and top management &middot; Second line of defense</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">ISO/IEC 38505-1:2017, Governance of IT &mdash; Governance of data, Part 1</span></p>
+    <p class="src">International Organization for Standardization &middot;
+    <a href="https://www.iso.org/standard/56639.html">https://www.iso.org/standard/56639.html</a></p>
+    <p>This standard applies the ISO/IEC 38500 governing body model specifically to data, giving
+    directors an accountability framework for data as an organizational asset rather than as an IT
+    concern. It is the document that lets a board ask whether data is being governed, not merely
+    whether systems are secured. For Risk Tech LLC it belongs in the terms of reference of whatever
+    committee owns data policy.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">Guidelines 4/2019 on Article 25, Data Protection by Design and by Default</span></p>
+    <p class="src">European Data Protection Board &middot;
+    <a href="https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-42019-article-25-data-protection-design-and_en">https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines/guidelines-42019-article-25-data-protection-design-and_en</a></p>
+    <p>Article 25 converts privacy from a review gate into a design obligation, and these
+    guidelines are the regulator's own account of what satisfies it, with worked examples. The
+    extraterritorial point matters for Risk Tech LLC even as a US entity: GDPR reaches
+    organizations outside the EU that offer goods or services to, or monitor the behavior of,
+    people in the EU, so a US-only footprint does not by itself put the company outside scope.
+    Treat this as the design standard that engineering change requests are measured against.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">ISO/IEC 27701, Privacy Information Management System</span></p>
+    <p class="src">International Organization for Standardization &middot;
+    <a href="https://www.iso.org/standard/71670.html">https://www.iso.org/standard/71670.html</a></p>
+    <p>27701 extends an ISO/IEC 27001 management system to privacy and is certifiable, which is
+    what places it in the performance family: the output is an external certificate, not an internal
+    assertion. For a company that must satisfy customers and regulators in several jurisdictions at
+    once, a single certification is cheaper to maintain than a series of bespoke assurance letters.
+    The trade-off is that certification scope is chosen by the organization, so a narrow scope can
+    produce a certificate that means less than it appears to.</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+</section>
+
+<section id="network">
+<h2>Column B &mdash; Network and Communications Security</h2>
+
+<div class="cell" id="b1">
+  <div class="cell-head"><span class="cell-id">B1</span><h3>Technical guidance</h3></div>
+  <p class="owner">Owner: staff and employees implementing controls &middot; First line of defense</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">SP 800-52 Rev. 2, Guidelines for the Selection, Configuration, and Use of TLS Implementations</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/52/r2/final">https://csrc.nist.gov/pubs/sp/800/52/r2/final</a></p>
+    <p>Data in transit is where most organizations discover that &ldquo;encrypted&rdquo; is not a
+    binary state. This publication specifies which protocol versions, cipher suites, and certificate
+    practices are acceptable, turning a vague control statement into a testable configuration
+    baseline. It is the document a firewall or load balancer configuration standard should cite by
+    section.</p>
+    <p class="status">Status: Revision 2 published 29 August 2019 and current. Given its age, pair
+    it with SP 800-215, Guide to a Secure Enterprise Network Landscape (2022), for
+    architecture-level context:
+    <a href="https://csrc.nist.gov/pubs/sp/800/215/final">https://csrc.nist.gov/pubs/sp/800/215/final</a></p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">SP 800-207, Zero Trust Architecture</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/207/final">https://csrc.nist.gov/pubs/sp/800/207/final</a></p>
+    <p>SP 800-207 is the canonical statement of the architectural response to the collapse of the
+    network perimeter: authenticate and authorize every request against policy rather than trusting
+    position on the network. It defines the policy engine, policy administrator, and policy
+    enforcement point components that a segmentation project actually has to build. For an ICM
+    project, it is the document that keeps &ldquo;zero trust&rdquo; from being a procurement
+    slogan.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">Cyber Hygiene Services &mdash; vulnerability scanning</span></p>
+    <p class="src">Cybersecurity and Infrastructure Security Agency &middot;
+    <a href="https://www.cisa.gov/cyber-hygiene-services">https://www.cisa.gov/cyber-hygiene-services</a></p>
+    <p>CISA's no-cost external scanning produces recurring reports on internet-facing exposure,
+    which is a performance record in Hopkin's sense: independent, periodic, and trendable. Because
+    the reports originate outside the organization, they are harder to quietly discount than an
+    internal scan. The limitation is scope &mdash; external perimeter only, so this supplements
+    rather than replaces an internal vulnerability management program.</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+
+<div class="cell" id="b2">
+  <div class="cell-head"><span class="cell-id">B2</span><h3>Operational guidance</h3></div>
+  <p class="owner">Owner: middle management owning the process &middot; First line, monitored by second</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">Cross-Sector Cybersecurity Performance Goals 2.0</span></p>
+    <p class="src">Cybersecurity and Infrastructure Security Agency &middot;
+    <a href="https://www.cisa.gov/cross-sector-cybersecurity-performance-goals/cross-sector-cybersecurity-performance-goals">https://www.cisa.gov/cross-sector-cybersecurity-performance-goals/cross-sector-cybersecurity-performance-goals</a></p>
+    <p>The CPGs are a prioritized floor rather than a comprehensive framework, which is precisely
+    their operational value: they tell a manager with finite budget which small set of practices
+    removes the most risk first, with cost, impact, and implementation-ease ratings attached. Each
+    goal is expressed as an outcome, so it can be lifted directly into a departmental objective.</p>
+    <p class="status">Status: CPGs 2.0 supersedes version 1.0.1 and is aligned to the six NIST
+    CSF 2.0 functions. Use the 2.0 page; the older CPG page is flagged as archived content.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">SP 800-61 Rev. 3, Incident Response Recommendations and Considerations for Cybersecurity Risk Management</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">https://csrc.nist.gov/pubs/sp/800/61/r3/final</a></p>
+    <p>Revision 3 is a genuine rewrite rather than an update. It abandons the detailed procedural
+    handbook of earlier revisions and instead positions incident response as an activity spanning
+    all six CSF 2.0 functions, on the reasoning that specific handling steps change too fast and
+    vary too much across environments to standardize centrally. The practical consequence for Risk
+    Tech LLC is that the incident response plan stops being a standalone document and becomes part
+    of the risk management program.</p>
+    <p class="status">Status: Revision 3 published 3 April 2025; supersedes Revision 2 (Computer
+    Security Incident Handling Guide, 2012), which was withdrawn on the same date.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">CIRCIA cyber incident reporting rulemaking</span></p>
+    <p class="src">Cybersecurity and Infrastructure Security Agency &middot;
+    <a href="https://www.cisa.gov/circia">https://www.cisa.gov/circia</a></p>
+    <p>The Cyber Incident Reporting for Critical Infrastructure Act of 2022 will require covered
+    entities to report covered incidents to CISA within 72 hours and ransom payments within 24
+    hours, across all sixteen critical infrastructure sectors. It is included here as a planning
+    resource rather than a live obligation, because the reporting duty attaches only when the final
+    rule takes effect. The right action now is to confirm whether Risk Tech LLC would meet the
+    covered-entity definition and to build the 72-hour evidence chain before it is compulsory.</p>
+    <p class="status">Status: rule not yet final. The proposed rule was issued in March 2024; the
+    statutory October 2025 deadline passed, the target moved to May 2026, and public engagement was
+    disrupted by a DHS appropriations lapse in early 2026. As of August 2026 publication is
+    expected later in the year. Verify current status before relying on any date.</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+
+<div class="cell" id="b3">
+  <div class="cell-head"><span class="cell-id">B3</span><h3>Managerial guidance</h3></div>
+  <p class="owner">Owner: board and top management &middot; Second line of defense</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">Cybersecurity Framework (CSF) 2.0</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://www.nist.gov/cyberframework">https://www.nist.gov/cyberframework</a></p>
+    <p>CSF 2.0's most consequential change for an ICM project is the addition of the GOVERN
+    function, which makes strategy, roles, policy, and oversight first-class framework outcomes
+    rather than assumed context. That maps directly onto Hopkin's risk governance documentation
+    family and gives a board a vocabulary for its own accountability, not just for the technical
+    estate. Use it as the organizing spine that the control catalog below hangs from.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">SP 800-53 Rev. 5, Security and Privacy Controls for Information Systems and Organizations</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final</a></p>
+    <p>SP 800-53 is the control catalog the rest of the US compliance ecosystem quietly depends
+    on; the System and Communications Protection family is where network and transmission controls
+    are enumerated. Revision 5 merged privacy controls into the main catalog and made the control
+    statements outcome-based rather than agency-specific, which is what makes it usable by a private
+    company. This is the document a control inventory should be traceable to.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">SP 800-53A Rev. 5, Assessing Security and Privacy Controls</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/53/a/r5/final">https://csrc.nist.gov/pubs/sp/800/53/a/r5/final</a></p>
+    <p>800-53A supplies the assessment procedures that correspond to each control in the catalog
+    &mdash; the examine, interview, and test methods that convert a control claim into an assessed
+    finding. Pairing it with 800-53 is what closes the loop between asserting a control exists and
+    holding evidence that it operates. Without this document, a control inventory is a list of
+    intentions.</p>
+    <p class="status">Status: Revision 5 published 25 January 2022.</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+</section>
+
+<section id="audit">
+<h2>Column C &mdash; Auditing</h2>
+
+<div class="cell" id="c1">
+  <div class="cell-head"><span class="cell-id">C1</span><h3>Technical guidance</h3></div>
+  <p class="owner">Owner: staff and employees implementing controls &middot; First line, producing third-line evidence</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">SP 800-92, Guide to Computer Security Log Management</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/92/final">https://csrc.nist.gov/pubs/sp/800/92/final</a></p>
+    <p>Auditability is a property of infrastructure before it is a property of an audit program:
+    if logs are not generated, transmitted, protected, and retained deliberately, no amount of
+    engagement planning recovers the evidence. This publication sets the governing expectations for
+    log management, including protecting log integrity so that records survive as evidence rather
+    than as data an attacker could edit.</p>
+    <p class="status">Status: the 2006 publication remains the current final document. A Revision 1,
+    retitled Cybersecurity Log Management Planning Guide, has been an initial public draft since
+    11 October 2023 and has not been finalized, so the 2006 text is the citable version.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">SP 800-115, Technical Guide to Information Security Testing and Assessment</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/115/final">https://csrc.nist.gov/pubs/sp/800/115/final</a></p>
+    <p>This is the procedural artifact for technical assessment: how to plan, execute, and report
+    review, target identification, and validation techniques, and how to handle the operational risk
+    that testing itself introduces. Its enduring value is the governance wrapper around testing
+    &mdash; scope, rules of engagement, handling of findings &mdash; which is the part organizations
+    most often omit.</p>
+    <p class="status">Status: published 30 September 2008 and still NIST's current technical testing
+    guide. The specific tool references are dated; the methodology and planning structure are not.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">SP 800-137, Information Security Continuous Monitoring (ISCM)</span></p>
+    <p class="src">National Institute of Standards and Technology &middot;
+    <a href="https://csrc.nist.gov/pubs/sp/800/137/final">https://csrc.nist.gov/pubs/sp/800/137/final</a></p>
+    <p>Continuous monitoring is the answer to the structural weakness of periodic audit: a control
+    assessed once a year is unassessed for the other fifty-one weeks. SP 800-137 sets out how to
+    define metrics, monitoring frequencies, and reporting so that control status is a maintained
+    figure rather than an annual snapshot. Pair it with SP 800-137A, which provides the procedures
+    for assessing the monitoring program itself:
+    <a href="https://csrc.nist.gov/pubs/sp/800/137/a/final">https://csrc.nist.gov/pubs/sp/800/137/a/final</a></p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+
+<div class="cell" id="c2">
+  <div class="cell-head"><span class="cell-id">C2</span><h3>Operational guidance</h3></div>
+  <p class="owner">Owner: engagement management &middot; Third line of defense</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">AS 2110, Identifying and Assessing Risks of Material Misstatement</span></p>
+    <p class="src">Public Company Accounting Oversight Board &middot;
+    <a href="https://pcaobus.org/oversight/standards/auditing-standards/details">https://pcaobus.org/oversight/standards/auditing-standards/details</a></p>
+    <p>AS 2110 governs how an auditor builds an understanding of the company, its environment, and
+    its internal control before designing any procedure, which makes it the risk-assessment
+    foundation of the engagement. It is included in an information compliance set because IT
+    general controls enter the audit through this standard: if systems are not understood here, the
+    control testing that follows is misdirected.</p>
+    <p class="status">Status: amendments adopted under PCAOB Release No. 2024-005 take effect
+    15 December 2026. PCAOB publishes separate pages for the current and amended versions &mdash;
+    confirm which you are reading.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">AS 2201, An Audit of Internal Control Over Financial Reporting That Is Integrated with An Audit of Financial Statements</span></p>
+    <p class="src">Public Company Accounting Oversight Board &middot;
+    <a href="https://pcaobus.org/oversight/standards/auditing-standards/details">https://pcaobus.org/oversight/standards/auditing-standards/details</a></p>
+    <p>AS 2201 is where information systems controls are actually tested, since ICFR depends on the
+    integrity of the systems that produce the financial records. It specifies a top-down,
+    risk-based approach to selecting controls for testing and to evaluating identified
+    deficiencies. For Risk Tech LLC this is the standard that determines which of its technical
+    controls will be examined by an external party and to what depth.</p>
+    <p class="status">Status: amended effective 15 December 2026, as above.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">AS 1220, Engagement Quality Review</span></p>
+    <p class="src">Public Company Accounting Oversight Board &middot;
+    <a href="https://pcaobus.org/oversight/standards/auditing-standards/details/AS1220">https://pcaobus.org/oversight/standards/auditing-standards/details/AS1220</a></p>
+    <p>AS 1220 requires an independent reviewer to evaluate the engagement team's significant
+    judgments and provide concurring approval before a report is issued &mdash; assurance applied
+    to the assurance process itself. It is the clearest available model for a second-look control,
+    and the pattern transfers directly to internal compliance work: a named reviewer, defined
+    independence from the work under review, and authority to withhold approval.</p>
+    <p class="status">Status: amendments to paragraphs .04, .05, .10, and .15 take effect
+    15 December 2026 (PCAOB Release No. 2024-005; SEC Release No. 34-100968).</p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+
+<div class="cell" id="c3">
+  <div class="cell-head"><span class="cell-id">C3</span><h3>Managerial guidance</h3></div>
+  <p class="owner">Owner: board, top management, and oversight authority &middot; Second and third lines</p>
+
+  <div class="res">
+    <p><span class="tag t-gov">Governance</span><span class="res-title">Trust Services Criteria (TSP section 100)</span></p>
+    <p class="src">American Institute of Certified Public Accountants &middot;
+    <a href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services">https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services</a></p>
+    <p>The Trust Services Criteria define the security, availability, processing integrity,
+    confidentiality, and privacy criteria against which a service organization's controls are
+    examined in a SOC 2 engagement. For a company whose customers demand assurance but cannot audit
+    it themselves, this is the governing criteria set that makes one examination serve many
+    customers. Management chooses which categories are in scope, which is both the flexibility and
+    the weakness of the model.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-resp">Response</span><span class="res-title">QC 1000, A Firm's System of Quality Control</span></p>
+    <p class="src">Public Company Accounting Oversight Board &middot;
+    <a href="https://pcaobus.org/oversight/standards/qc-standards/details/qc-1000--a-firms-system-of-quality-control">https://pcaobus.org/oversight/standards/qc-standards/details/qc-1000--a-firms-system-of-quality-control</a></p>
+    <p>QC 1000 requires a registered firm to operate an integrated, risk-based quality control
+    system, to assign named accountability for its design and operation, to evaluate it annually as
+    of 30 September, and to certify and report that evaluation to the Board. The structural lesson
+    for any compliance function is the pairing of a named accountable individual with a mandatory
+    periodic self-evaluation that must be certified rather than merely filed. Implementation
+    resources are collected at
+    <a href="https://pcaobus.org/oversight/standards/implementation-resources-PCAOB-standards-rules/quality-control">https://pcaobus.org/oversight/standards/implementation-resources-PCAOB-standards-rules/quality-control</a></p>
+    <p class="status">Status: adopted May 2024 and SEC-approved, but not yet in force. On
+    28 August 2025 the Board postponed the effective date from 15 December 2025 to
+    15 December 2026; interim standards QC Sections 20, 30, and 40 remain in effect until
+    Rule 3400T is rescinded on that date. A supplemental request for comment on targeted amendments
+    was issued 9 June 2026, with comments closing 9 July 2026.</p>
+  </div>
+
+  <div class="res">
+    <p><span class="tag t-perf">Performance</span><span class="res-title">Firm inspection reports and post-implementation review</span></p>
+    <p class="src">Public Company Accounting Oversight Board &middot;
+    <a href="https://pcaobus.org/oversight/inspections">https://pcaobus.org/oversight/inspections</a></p>
+    <p>Inspection reports are external performance records about the assurance providers
+    themselves, which is the furthest reach of the third line: someone audits the auditors and
+    publishes the result. Two practical uses for Risk Tech LLC &mdash; read a prospective auditor's
+    inspection history before engaging them, and read the aggregate findings as a forecast of where
+    your own engagement will be scrutinized. The PCAOB's post-implementation review of AS 1220
+    demonstrates the same principle applied to a standard rather than a firm:
+    <a href="https://pcaobus.org/EconomicAndRiskAnalysis/pir/Pages/post-implementation-review-AS-1220-engagement-quality-review.aspx">https://pcaobus.org/EconomicAndRiskAnalysis/pir/Pages/post-implementation-review-AS-1220-engagement-quality-review.aspx</a></p>
+  </div>
+  <p class="back-link back-link-bottom"><a href="#matrix">Back to matrix &uarr;</a></p>
+</div>
+</section>
+
+<section id="refs">
+<h2>References</h2>
+<p>Hopkin, P. (2017). <em>Fundamentals of risk management: Understanding, evaluating and
+implementing effective risk management</em> (4th ed.). Kogan Page. Risk management documentation
+families and the allocation of risk management responsibilities across management tiers inform the
+structure of this resource set.</p>
+<p>Abbasi, M., V&aacute;z, P., Silva, J., Cardoso, F., S&aacute;, F., &amp; Martins, P. (2026).
+Unified data governance in heterogeneous database environments: An API-driven architecture for
+multi-platform policy enforcement. <em>Data</em>, <em>11</em>(3), 54.
+<a href="https://doi.org/10.3390/data11030054">https://doi.org/10.3390/data11030054</a>
+Provides the empirical case that governance enforced within individual system silos produces
+compliance gaps that unified, cross-platform enforcement closes &mdash; the contemporary
+counterpart to Hopkin's argument for a single documented risk architecture.</p>
+</section>
+
+</main>
+
+<footer>
+<div class="disclaimer"><strong>Academic exercise.</strong> Risk Tech LLC is a fictional company
+created for coursework. It has no connection to any actual entity, and nothing on this page is a
+representation about any real organization's compliance posture. Prepared for IA 8210, Risk
+Management and Compliance, University of Fairfax.</div>
+<p>All linked resources are the intellectual property of their issuing bodies: the National
+Institute of Standards and Technology, the Cybersecurity and Infrastructure Security Agency, the
+U.S. Department of Health and Human Services Office for Civil Rights, the International
+Organization for Standardization, the European Data Protection Board, the Public Company Accounting
+Oversight Board, and the American Institute of Certified Public Accountants. Links are provided for
+reference; no content is reproduced.</p>
+<p>Compiled August 2026. Resource status verified as of 9 August 2026.</p>
+</footer>
+
+</body>
+</html>
